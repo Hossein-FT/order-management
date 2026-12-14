@@ -1,3 +1,6 @@
+server:
+  port: ${SERVER_PORT:8080}
+
 spring:
   application:
     name: order-management
@@ -14,8 +17,12 @@ spring:
         format_sql: true
   jackson:
     default-property-inclusion: non_null
-server:
-  port: ${SERVER_PORT:8080}
+
 springdoc:
+  api-docs:
+    path: /v3/api-docs
   swagger-ui:
     path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+  packages-to-scan: com.example.ordermanagement.controller
